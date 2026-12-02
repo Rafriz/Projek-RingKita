@@ -43,7 +43,7 @@ function DesktopSidebar({ activeTab, onNavigate }) {
   );
 }
 
-function DesktopAdminOverview({ onNavigate, packages }) {
+function DesktopAdminOverview({ onNavigate }) {
   return (
     <div className="desktop-grid">
       <section className="desktop-panel desktop-panel--hero">
@@ -55,43 +55,10 @@ function DesktopAdminOverview({ onNavigate, packages }) {
           </div>
           <StatusPill tone="cyan">Realtime</StatusPill>
         </div>
-        <div className="desktop-cta-row">
-          <button type="button" className="desktop-primary-button" onClick={() => onNavigate('schedule')}>
-            Kelola Jadwal
-          </button>
-          <button type="button" className="desktop-secondary-button" onClick={() => onNavigate('packages')}>
-            Kelola Sesi
-          </button>
-          <button type="button" className="desktop-secondary-button" onClick={() => onNavigate('members')}>
-            Lihat Member
-          </button>
-        </div>
         <div className="summary-strip summary-strip--three">
           <InfoRow label="Check-in" value="28" />
           <InfoRow label="Waitlist" value="11" />
           <InfoRow label="Top up" value="17" />
-        </div>
-      </section>
-
-      <section className="desktop-panel">
-        <div className="desktop-panel__header">
-          <div>
-            <span className="brand-mark">Paket</span>
-            <h3>Paket sesi aktif</h3>
-          </div>
-          <button type="button" className="desktop-secondary-button" onClick={() => onNavigate('packages')}>
-            Kelola sesi
-          </button>
-        </div>
-        <div className="desktop-package-strip">
-          {packages.slice(0, 3).map((item) => (
-            <DesktopPackageTile
-              key={item.id}
-              item={item}
-              actionLabel="Edit Paket"
-              onAction={() => onNavigate('packages')}
-            />
-          ))}
         </div>
       </section>
 
@@ -477,7 +444,7 @@ function DesktopApp() {
     category: 'Teknik',
     message: '',
   });
-  let content = <DesktopAdminOverview onNavigate={setAdminDesktopTab} packages={managedPackages} />;
+  let content = <DesktopAdminOverview onNavigate={setAdminDesktopTab} />;
 
   const handleFormChange = (field, value) => {
     setPackageForm((current) => ({
@@ -612,20 +579,7 @@ function DesktopApp() {
   return (
     <section className="desktop-app-shell">
       <DesktopSidebar activeTab={adminDesktopTab} onNavigate={setAdminDesktopTab} />
-      <div className="desktop-content">
-        <header className="desktop-content__header">
-          <div>
-            <span className="brand-mark">Desktop Admin</span>
-            <h2>RINGKITA Operations Overview</h2>
-            <p>Versi desktop untuk mengelola jadwal, kehadiran, paket sesi, dan aktivitas member.</p>
-          </div>
-          <div className="desktop-content__actions">
-            <InfoRow label="Hari ini" value="22 Apr" />
-            <InfoRow label="Status sistem" value="Online" />
-          </div>
-        </header>
-        {content}
-      </div>
+      <div className="desktop-content">{content}</div>
     </section>
   );
 }
